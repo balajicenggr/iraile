@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap | Future Intelligence</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+:root{
+    --bg:#050816;
+    --card:#0d1326;
+    --text:#ffffff;
+    --muted:#bfc7d5;
+    --accent:#00e5ff;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.8;
+    overflow-x:hidden;
+}
+
+.glow{
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:var(--accent);
+    filter:blur(220px);
+    opacity:.08;
+    top:-100px;
+    right:-100px;
+    z-index:-1;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:var(--accent);
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover, .nav-links a.active{
+    color:var(--accent);
+}
+
+.hero{
+    min-height:70vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:120px 8% 80px;
+}
+
+.hero h1{
+    font-size:80px;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+.hero p{
+    max-width:900px;
+    color:var(--muted);
+    font-size:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:0 8% 100px;
+}
+
+.roadmap-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;
+    padding:50px;
+    margin-bottom:30px;
+    position:relative;
+}
+
+.roadmap-card h2{
+    color:var(--text);
+    margin-bottom:10px;
+    font-size:32px;
+}
+
+.phase-tag{
+    font-size:14px;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-weight:700;
+    margin-bottom:5px;
+    display:block;
+}
+
+.status-badge {
+    display:inline-block;
+    padding:4px 12px;
+    border-radius:12px;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:20px;
+    background:rgba(255,255,255,.08);
+    color:var(--muted);
+}
+
+.status-badge.active {
+    background:rgba(0,229,255,.15);
+    color:var(--accent);
+    border:1px solid rgba(0,229,255,.3);
+}
+
+.roadmap-card p{
+    color:#d9d9d9;
+    margin-bottom:20px;
+}
+
+.milestone-list{
+    list-style:none;
+    margin-top:20px;
+    padding-left:10px;
+}
+
+.milestone-list li{
+    color:var(--muted);
+    position:relative;
+    padding-left:25px;
+    margin-bottom:12px;
+}
+
+.milestone-list li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--accent);
+}
+
+.quote{
+    font-size:32px;
+    font-weight:300;
+    color:white;
+    text-align:center;
+    margin:80px 0;
+    padding:0 20px;
+}
+
+.final-section{
+    text-align:center;
+    margin-top:80px;
+}
+
+.final-section h2{
+    font-size:48px;
+    color:var(--accent);
+    margin-bottom:20px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:48px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.nav-links{
+    display:none;
+}
+
+.roadmap-card{
+    padding:30px;
+}
+
+.quote{
+    font-size:24px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<nav>
+
+<div class="logo">
+FUTURE INTELLIGENCE
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="platform.html">Platform</a>
+<a href="technologies.html">Technologies</a>
+<a href="industries.html">Industries</a>
+<a href="research.html">Research</a>
+<a href="roadmap.html" class="active">Roadmap</a>
+<a href="careers.html">Careers</a>
+<a href="contact.html">Contact</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>ROADMAP</h1>
+
+<p>
+A strategic blueprint outlining our research deployment tracks, 
+infrastructure architectural targets, and milestone systems.
+</p>
+
+</section>
+
+<div class="container">
+
+<!-- Phase 01 -->
+<div class="roadmap-card">
+<span class="phase-tag">Phase 01</span>
+<h2>Foundational Infrastructure</h2>
+<div class="status-badge">Completed</div>
+
+<p>
+Establishing the bare-metal environments and hardware routing frameworks necessary to calculate complex multi-system telemetry arrays without scaling roadblocks.
+</p>
+
+<ul class="milestone-list">
+    <li>Deployment of the core SYS_01 distributed compute matrix.</li>
+    <li>Integration of low-latency optimization logic components.</li>
+    <li>Initial validation cycles for autonomous pipeline architectures.</li>
+</ul>
+</div>
+
+<!-- Phase 02 -->
+<div class="roadmap-card">
+<span class="phase-tag">Phase 02</span>
+<h2>Kinematic Integration Array</h2>
+<div class="status-badge active">In Progress</div>
+
+<p>
+Bridging structural digital model intelligence layers directly with real-world mechanical environments and automated network routing nodes.
+</p>
+
+<ul class="milestone-list">
+    <li>Release of adaptive spatial localization and geometric charting APIs.</li>
+    <li>Implementation of custom human-neural processing collaboration protocols.</li>
+    <li>Beta scaling for localized agentic communication ecosystems.</li>
+</ul>
+</div>
+
+<!-- Phase 03 -->
+<div class="roadmap-card">
+<span class="phase-tag">Phase 03</span>
+<h2>Autonomous Sovereignty</h2>
+<div class="status-badge">Projected Target</div>
+
+<p>
+Transitioning operational infrastructure toward highly decentralized, self-correcting cognitive utility layers built to scale multi-year societal systems safely.
+</p>
+
+<ul class="milestone-list">
+    <li>Deployment of sub-silicon structural alternative model blocks.</li>
+    <li>Full global deployment of transparent public-utility processing layers.</li>
+    <li>Long-term optimization testing for unyielding asset lifecycle networks.</li>
+</ul>
+</div>
+
+<div class="quote">
+“The future is calculated step by step.”
+</div>
+
+<div class="final-section">
+
+<h2>Our Progression</h2>
+
+<p>
+To continually evolve computational platforms that widen human capacity.
+To execute deployment timelines with complete transparency.
+To transform experimental horizons into permanent societal utilities.
+</p>
+
+<br>
+
+<p>
+This is our path.
+This is our commitment.
+This is our roadmap.
+</p>
+
+</div>
+
+</div>
+
+<footer>
+
+<h3>Future Intelligence</h3>
+
+<p>
+Building The Intelligence Layer For Humanity
+</p>
+
+<br>
+
+<p>
+© 2026 Future Intelligence. All Rights Reserved.
+</p>
+
+</footer>
+
+<script>
+
+console.log("Roadmap Page Loaded");
+
+window.addEventListener("scroll", () => {
+    document.querySelectorAll(".roadmap-card").forEach(card => {
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+        }
+    });
+});
+
+document.querySelectorAll(".roadmap-card").forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(30px)";
+    card.style.transition = "all .8s ease";
+});
+
+</script>
+
+</body>
+</html>

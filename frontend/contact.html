@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Future Intelligence</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Geist:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-pure: #000000;
+            --bg-card: #0b0b0c;
+            --bg-card-hover: #121215;
+            --text-pure: #ffffff;
+            --text-high: #f4f4f5;
+            --text-muted: #82828c;
+            --text-dark: #42424a;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --border-accent: rgba(255, 255, 255, 0.15);
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg-pure);
+            color: var(--text-pure);
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Minimal Fixed Header Navigation synced with Index */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 6%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            text-transform: lowercase;
+            cursor: pointer;
+        }
+
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-pure); }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+        .menu-toggle span { width: 20px; height: 1.5px; background: #fff; transition: var(--transition-smooth); }
+
+        /* Layout Framework Section Architecture */
+        section {
+            padding: 120px 6%;
+            max-width: 100%;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* Hero Layout Architecture */
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 140px;
+            background: radial-gradient(circle at 75% 40%, rgba(255,255,255,0.025) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7.5vw, 92px);
+            font-weight: 400;
+            line-height: 1.0;
+            letter-spacing: -0.04em;
+            max-width: 1200px;
+            color: var(--text-high);
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin-top: 32px;
+            color: var(--text-muted);
+            font-size: clamp(18px, 2vw, 22px);
+            line-height: 1.5;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+        }
+
+        /* Split Layout Architecture */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 80px;
+        }
+
+        /* Information Communications Panel */
+        .comms-panel h2, .form-container h2 {
+            font-size: clamp(28px, 3vw, 36px);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 48px;
+            color: var(--text-high);
+        }
+
+        .info-group {
+            margin-bottom: 44px;
+        }
+
+        .info-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--text-high);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-block;
+        }
+
+        a.info-value {
+            border-bottom: 1px solid transparent;
+        }
+        a.info-value:hover {
+            color: var(--text-pure);
+            border-bottom-color: var(--text-pure);
+        }
+
+        /* Form Controls & Fields */
+        .form-field {
+            position: relative;
+            margin-bottom: 44px;
+        }
+
+        /* Raw Minimalist Input Lines */
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 0;
+            font-size: 16px;
+            color: var(--text-pure);
+            font-weight: 300;
+            border-radius: 0;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 120px;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-bottom-color: var(--text-pure);
+        }
+
+        /* Floating Hardware Typography Label Rules */
+        .form-field label {
+            position: absolute;
+            left: 0;
+            top: 14px;
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: 300;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* Label behaviors on focus/valid entries */
+        input:focus ~ label,
+        input:valid ~ label,
+        textarea:focus ~ label,
+        textarea:not(:placeholder-shown) ~ label {
+            top: -16px;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        /* Premium Stark Solid Action Button */
+        button[type="submit"] {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--text-pure);
+            color: var(--bg-pure);
+            border: 1px solid var(--text-pure);
+            padding: 16px 48px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border-radius: 4px;
+        }
+
+        button[type="submit"]:hover {
+            background: transparent;
+            color: var(--text-pure);
+        }
+
+        /* Monolithic Pure White Premium Footer Architecture */
+        footer {
+            background: #ffffff;
+            color: #000000;
+            padding: 120px 6% 60px 6%;
+            border-top: 1px solid #e4e4e7;
+        }
+        
+        .footer-main-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+        
+        .footer-brand-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-width: 320px;
+        }
+        
+        .footer-brand-column .logo {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+        
+        .footer-brand-column p {
+            color: #71717a;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .footer-newsletter-box {
+            margin-top: 40px;
+        }
+
+        .footer-newsletter-box p {
+            font-size: 11px; 
+            color: #27272a; 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .footer-input-wrapper {
+            display: flex;
+            border-bottom: 1px solid #d4d4d8;
+            padding-bottom: 8px;
+            margin-top: 12px;
+        }
+
+        .footer-input-wrapper input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #000000;
+            font-size: 14px;
+            width: 100%;
+        }
+        .footer-input-wrapper input::placeholder { color: #a1a1aa; }
+        
+        .footer-input-wrapper button {
+            background: transparent;
+            border: none;
+            color: #71717a;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition-smooth);
+        }
+        .footer-input-wrapper button:hover { color: #000000; }
+
+        .footer-nav-column h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #000000;
+            margin-bottom: 24px;
+        }
+
+        .footer-nav-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .footer-nav-column ul li a {
+            color: #52525b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+        }
+        .footer-nav-column ul li a:hover { color: #000000; }
+
+        .footer-bottom-meta {
+            border-top: 1px solid #e4e4e7;
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #71717a;
+            font-weight: 400;
+        }
+
+        .footer-socials { display: flex; gap: 24px; }
+        .footer-socials a { color: #52525b; text-decoration: none; transition: var(--transition-smooth); }
+        .footer-socials a:hover { color: #000000; }
+
+        /* Media Adaptation Metrics */
+        @media(max-width: 1150px) {
+            .footer-main-grid { grid-template-columns: 1fr repeat(3, 1fr); gap: 40px; }
+        }
+
+        @media(max-width: 1024px) {
+            .split-layout { grid-template-columns: 1fr; gap: 60px; }
+            .footer-main-grid { grid-template-columns: repeat(2, 1fr); gap: 48px; }
+        }
+
+        @media(max-width: 900px) {
+            section { padding: 80px 6%; }
+            .menu-toggle { display: flex; z-index: 1001; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--bg-pure); flex-direction: column; justify-content: center;
+                align-items: center; gap: 36px; transition: var(--transition-smooth); z-index: 1000;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 18px; }
+            .menu-toggle.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+        }
+
+        @media(max-width: 550px) {
+            .footer-main-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom-meta { flex-direction: column; gap: 20px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">future intelligence</div>
+    <div class="nav-links" id="navDrawer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="intelligence.html">Intelligence</a>
+        <a href="platform.html">Platform</a>
+        <a href="index.html#ecosystem">Ecosystem</a>
+        <a href="index.html#research">Research</a>
+        <a href="lab.html">Lab</a>
+        <a href="contact.html" class="active">Contact</a>
+    </div>
+    <div class="menu-toggle" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<section class="hero">
+    <span class="section-tag">Connection Terminal</span>
+    <h1>Contact Us</h1>
+    <p>Let's build the future together. Whether you're an investor, partner, customer, researcher, or future team member, we would love to hear from you.</p>
+</section>
+
+<section style="border-bottom: none;">
+    <div class="split-layout">
+        
+        <div class="comms-panel">
+            <span class="section-tag">Channels</span>
+            <h2>Communications</h2>
+            
+            <div class="info-group">
+                <div class="info-label">General Operations</div>
+                <a href="mailto:hello@futureintelligence.com" class="info-value">hello@futureintelligence.com</a>
+            </div>
+
+            <div class="info-group">
+                <div class="info-label">Alliances & Integration</div>
+                <a href="mailto:partnerships@futureintelligence.com" class="info-value">partnerships@futureintelligence.com</a>
+            </div>
+
+            <div class="info-group">
+                <div class="info-label">Capital & Capitalization</div>
+                <a href="mailto:investors@futureintelligence.com" class="info-value">investors@futureintelligence.com</a>
+            </div>
+
+            <div class="info-group">
+                <div class="info-label">Deployment Footprint</div>
+                <div class="info-value" style="font-weight: 300; color: var(--text-muted);">Global Intelligence Initiative</div>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <span class="section-tag">Data Input</span>
+            <h2>Send Us A Message</h2>
+            
+            <form id="contactForm">
+                <div class="form-field">
+                    <input type="text" id="name" required autocomplete="off">
+                    <label for="name">Your Name</label>
+                </div>
+
+                <div class="form-field">
+                    <input type="email" id="email" required autocomplete="off">
+                    <label for="email">Your Email</label>
+                </div>
+
+                <div class="form-field">
+                    <input type="text" id="subject" required autocomplete="off">
+                    <label for="subject">Subject</label>
+                </div>
+
+                <div class="form-field">
+                    <textarea id="message" placeholder=" " required></textarea>
+                    <label for="message">Your Message</label>
+                </div>
+
+                <button type="submit">Transmit Message</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-main-grid">
+        <div class="footer-brand-column">
+            <div>
+                <div class="logo">future intelligence</div>
+                <p>Building the intelligence layer for humanity.</p>
+            </div>
+            
+            <div class="footer-newsletter-box">
+                <p>Subscribe to updates</p>
+                <div class="footer-input-wrapper">
+                    <input type="email" placeholder="Your email address" id="subEmail">
+                    <button onclick="alert('System Subscribed.')">→</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Products</h4>
+            <ul>
+                <li><a href="intelligence.html">Intelligence Platform</a></li>
+                <li><a href="index.html#build">Autonomous Logic</a></li>
+                <li><a href="index.html#build">Enterprise Suite</a></li>
+                <li><a href="index.html#build">Creative Systems</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Research</h4>
+            <ul>
+                <li><a href="index.html#research">Overview</a></li>
+                <li><a href="index.html#research">AGI Systems</a></li>
+                <li><a href="index.html#research">Kinematic Arrays</a></li>
+                <li><a href="index.html#research">Publications</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#manifesto">Manifesto</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="index.html#contact">Contact Terminal</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom-meta">
+        <p>© 2026 Future Intelligence Inc. All rights reserved.</p>
+        <div class="footer-socials">
+            <a href="#">X (Twitter)</a>
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">YouTube</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const hamburger = document.getElementById("hamburger");
+    const navDrawer = document.getElementById("navDrawer");
+
+    // Drawer Interface Control Operations
+    hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navDrawer.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navDrawer.classList.remove("active");
+        });
+    });
+
+    // Form submission processing interception
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Transmission successful. Your message has been integrated.");
+        this.reset();
+    });
+</script>
+
+</body>
+</html>

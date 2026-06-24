@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Intelligence — Building the Intelligence Layer for Humanity</title>
+    
+    <!-- Premium, Clean Typography (Sans & Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Geist:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-pure: #000000;
+            --bg-card: #0b0b0c;
+            --bg-card-hover: #121215;
+            --text-pure: #ffffff;
+            --text-high: #f4f4f5;
+            --text-muted: #82828c;
+            --text-dark: #42424a;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --border-accent: rgba(255, 255, 255, 0.15);
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg-pure);
+            color: var(--text-pure);
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Minimal Fixed Header Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 6%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            text-transform: lowercase;
+            cursor: pointer;
+        }
+
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+        }
+        .nav-links a:hover { color: var(--text-pure); }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+        .menu-toggle span { width: 20px; height: 1.5px; background: #fff; transition: var(--transition-smooth); }
+
+        /* Cinematic Layout Sections with Eliminated Gaps */
+        section {
+            padding: 120px 6%;
+            max-width: 100%;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: var(--text-high);
+        }
+
+        /* Pill Shape Clean Action Interface Elements */
+        .btn-container { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 40px; }
+        
+        .btn {
+            padding: 14px 32px;
+            font-size: 14px;
+            font-weight: 400;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-solid {
+            background: var(--text-pure);
+            color: var(--bg-pure);
+            border: 1px solid var(--text-pure);
+        }
+        .btn-solid:hover {
+            background: transparent;
+            color: var(--text-pure);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-pure);
+            border: 1px solid var(--border-accent);
+        }
+        .btn-outline:hover {
+            border-color: var(--text-pure);
+            background: rgba(255,255,255,0.03);
+            transform: translateY(-2px);
+        }
+
+        /* 1. HERO ARCHITECTURE */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 140px;
+            background: radial-gradient(circle at 75% 40%, rgba(255,255,255,0.025) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7.5vw, 92px);
+            font-weight: 400;
+            line-height: 1.0;
+            letter-spacing: -0.04em;
+            max-width: 1200px;
+            color: var(--text-high);
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin-top: 32px;
+            color: var(--text-muted);
+            font-size: clamp(18px, 2vw, 22px);
+            line-height: 1.5;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+        }
+
+        /* TELEMETRY LOGO MARGIN STRIP */
+        .brand-logo-section {
+            padding: 36px 6%;
+            background: #040405;
+        }
+        .brand-logo-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .brand-logo-item {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+        }
+
+        /* 2. SPLIT STATEMENT BLOCK */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .manifesto-block p {
+            font-size: clamp(22px, 2.5vw, 32px);
+            line-height: 1.4;
+            color: var(--text-high);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+        .manifesto-block p span { color: var(--text-muted); }
+
+        .image-frame {
+            width: 100%;
+            height: 500px;
+            background: #050505;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+        }
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) brightness(0.8);
+            transition: var(--transition-smooth);
+        }
+        .image-frame:hover img {
+            filter: grayscale(0.2) brightness(0.85);
+            transform: scale(1.02);
+        }
+
+        /* CORE ENG CARDS ATTRACTIVE STYLING */
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 24px;
+        }
+
+        .hardware-card {
+            background: linear-gradient(180deg, #0e0e11 0%, var(--bg-card) 100%);
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 380px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hardware-card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.1);
+            opacity: 0.5;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+        }
+
+        .hardware-card-body {
+            padding: 36px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hardware-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+        }
+
+        .hardware-card:hover .hardware-card-img {
+            filter: grayscale(0.3) contrast(1);
+            opacity: 0.8;
+        }
+
+        .hardware-card h3 {
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text-pure);
+            margin-bottom: 12px;
+        }
+
+        .hardware-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .card-link {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+        .hardware-card:hover .card-link {
+            color: var(--text-pure);
+        }
+
+        /* 5. ECOSYSTEM SPLIT GRID */
+        .ecosystem-split-section {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .sticky-left-panel {
+            position: sticky;
+            top: 140px;
+        }
+
+        .sticky-left-panel p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-top: 24px;
+            font-weight: 300;
+        }
+
+        .ecosystem-right-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .ecosystem-row-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            transition: var(--transition-smooth);
+        }
+
+        .ecosystem-row-item:hover {
+            border-color: var(--border-accent);
+            background: #111113;
+            transform: translateX(6px);
+        }
+
+        .ecosystem-icon-wrapper {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-subtle);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--text-high);
+            transition: var(--transition-smooth);
+        }
+        .ecosystem-row-item:hover .ecosystem-icon-wrapper {
+            background: var(--text-pure);
+            color: var(--bg-pure);
+        }
+
+        .ecosystem-item-text h3 {
+            font-size: 19px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .ecosystem-item-text p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* 8. LIST ARCHITECTURE */
+        .research-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        .research-strip:hover {
+            color: var(--text-muted);
+            padding-left: 12px;
+        }
+        .research-strip::after {
+            content: "↗";
+            font-size: 18px;
+            color: var(--text-dark);
+            transition: var(--transition-smooth);
+        }
+        .research-strip:hover::after {
+            color: var(--text-pure);
+            transform: translate(2px, -2px);
+        }
+
+        /* 9. MANIFESTO LAYOUT WINDOW WITH BACKGROUND IMAGE */
+        .manifesto-panel-v2 {
+            position: relative;
+            border-radius: 24px;
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            padding: 80px 60px;
+        }
+
+        .manifesto-image-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .manifesto-image-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) brightness(0.18) contrast(1.25);
+            transition: var(--transition-smooth);
+        }
+
+        .manifesto-panel-v2:hover .manifesto-image-bg img {
+            filter: grayscale(0.8) brightness(0.22) contrast(1.15);
+            transform: scale(1.02);
+        }
+
+        .manifesto-content-overlay {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+        }
+
+        .manifesto-content-overlay p {
+            margin-bottom: 40px; 
+            font-size: clamp(20px, 2.5vw, 28px); 
+            line-height: 1.45; 
+            font-weight: 300; 
+            letter-spacing: -0.01em;
+            color: var(--text-high);
+        }
+
+        .manifesto-content-overlay p span {
+            color: var(--text-muted);
+        }
+
+        .btn-outline-manifesto {
+            padding: 14px 32px;
+            font-size: 14px;
+            font-weight: 400;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            color: var(--text-pure);
+            border: 1px solid var(--border-accent);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .btn-outline-manifesto:hover {
+            border-color: var(--text-pure);
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* 10. EXECUTIVE ACTION CENTER */
+        .executive-cta {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 80px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .executive-cta h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 400; letter-spacing: -0.03em;}
+        .pool-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+        .pool-list span { border: 1px solid var(--border-accent); padding: 6px 16px; border-radius: 20px; font-size: 13px; color: var(--text-muted); background: var(--bg-pure);}
+
+        /* 11. MONOLITHIC PURE-WHITE PREMIUM FOOTER */
+        footer {
+            background: #ffffff;
+            color: #000000;
+            padding: 120px 6% 60px 6%;
+            border-top: 1px solid #e4e4e7;
+        }
+        
+        .footer-main-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+        
+        .footer-brand-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-width: 320px;
+        }
+        
+        .footer-brand-column .logo {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+        
+        .footer-brand-column p {
+            color: #71717a;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .footer-newsletter-box {
+            margin-top: 40px;
+        }
+
+        .footer-newsletter-box p {
+            font-size: 11px; 
+            color: #27272a; 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .footer-input-wrapper {
+            display: flex;
+            border-bottom: 1px solid #d4d4d8;
+            padding-bottom: 8px;
+            margin-top: 12px;
+        }
+
+        .footer-input-wrapper input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #000000;
+            font-size: 14px;
+            width: 100%;
+        }
+        .footer-input-wrapper input::placeholder { color: #a1a1aa; }
+        
+        .footer-input-wrapper button {
+            background: transparent;
+            border: none;
+            color: #71717a;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition-smooth);
+        }
+        .footer-input-wrapper button:hover { color: #000000; }
+
+        .footer-nav-column h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #000000;
+            margin-bottom: 24px;
+        }
+
+        .footer-nav-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .footer-nav-column ul li a {
+            color: #52525b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+        }
+        .footer-nav-column ul li a:hover {
+            color: #000000;
+        }
+
+        .footer-bottom-meta {
+            border-top: 1px solid #e4e4e7;
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #71717a;
+            font-weight: 400;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .footer-socials a {
+            color: #52525b;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        .footer-socials a:hover { color: #000000; }
+
+        /* Responsive Breakpoints */
+        @media(max-width: 1150px) {
+            .footer-main-grid { grid-template-columns: 1fr repeat(3, 1fr); gap: 40px; }
+            .ecosystem-split-section { grid-template-columns: 1fr; gap: 40px; }
+            .sticky-left-panel { position: relative; top: 0; }
+        }
+
+        @media(max-width: 1024px) {
+            .split-layout { grid-template-columns: 1fr; gap: 40px; }
+            .image-frame { height: 380px; }
+            .footer-main-grid { grid-template-columns: repeat(2, 1fr); gap: 48px; }
+        }
+
+        @media(max-width: 900px) {
+            section { padding: 80px 6%; }
+            .menu-toggle { display: flex; z-index: 1001; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--bg-pure); flex-direction: column; justify-content: center;
+                align-items: center; gap: 36px; transition: var(--transition-smooth); z-index: 1000;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 18px; }
+            .menu-toggle.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+        }
+
+        @media(max-width: 550px) {
+            .footer-main-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom-meta { flex-direction: column; gap: 20px; align-items: flex-start; }
+            .executive-cta, .manifesto-panel-v2 { padding: 48px 24px; }
+            .manifesto-panel-v2 { min-height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Global Navigation Header -->
+<nav>
+    <div class="logo">future intelligence</div>
+    <div class="nav-links" id="navDrawer">
+        <a href="#about">About</a>
+        <a href="#build">Intelligence</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#research">Research</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <div class="menu-toggle" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- 1. HERO SECTION -->
+<section class="hero">
+    <h1>Building the intelligence layer for humanity.</h1>
+    <p>We develop high-performance computational models and cognitive infrastructure designed to expand human potential.</p>
+    <div class="btn-container">
+        <a href="#build" class="btn btn-solid">Explore Engineering</a>
+        <a href="#contact" class="btn btn-outline">Contact Operator</a>
+    </div>
+</section>
+
+<!-- BRAND LOGO MARGIN -->
+<section class="brand-logo-section">
+    <div class="brand-logo-grid">
+        <div class="brand-logo-item">Open_Array</div>
+        <div class="brand-logo-item">Anth_Core</div>
+        <div class="brand-logo-item">Fig_Group</div>
+        <div class="brand-logo-item">Nv_Compute</div>
+        <div class="brand-logo-item">Sys_01</div>
+    </div>
+</section>
+
+<!-- 2. SYSTEM OVERVIEW -->
+<section id="about">
+    <div class="split-layout">
+        <div class="manifesto-block">
+            <p>
+                The world is entering a new age. <span>Just as electricity transformed industry and the internet transformed communication,</span> intelligence will transform everything. <span>We believe every organization should have access to advanced neural networks. That is our core mandate.</span>
+            </p>
+        </div>
+        <div class="image-frame">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Hardware Node Matrix Concept Architecture">
+        </div>
+    </div>
+</section>
+
+<!-- 3. CORE PLATFORMS -->
+<section id="build">
+    <div class="section-header">
+        <span class="section-tag">Core Engineering</span>
+        <h2 class="section-title">What we build</h2>
+    </div>
+    <div class="hardware-grid">
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=500&q=80" alt="Neural Networking">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Intelligence Platform</h3>
+                    <p>The core layer optimization engine driving real-time complex neural workloads.</p>
+                </div>
+                <div class="card-link">View Platform <span>→</span></div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=500&q=80" alt="Robotics Automation">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Autonomous Systems</h3>
+                    <p>Physical spatial reasoning logic frameworks created for machine intelligence networks.</p>
+                </div>
+                <div class="card-link">Explore Robotics <span>→</span></div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" alt="Data Infrastructure">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Enterprise Intelligence</h3>
+                    <p>Deep algorithmic automation toolsets designed to run operations at scale.</p>
+                </div>
+                <div class="card-link">View Systems <span>→</span></div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80" alt="Human Cognitive Processing">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Education Intelligence</h3>
+                    <p>Custom cognitive models engineered to tailor individual human knowledge loops.</p>
+                </div>
+                <div class="card-link">Learn More <span>→</span></div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1547891654-e66ed7edd96c?auto=format&fit=crop&w=500&q=80" alt="Algorithmic Synthetics">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Creative Intelligence</h3>
+                    <p>Mathematical design generation matrix built for advanced aesthetic synthesis.</p>
+                </div>
+                <div class="card-link">View Engine <span>→</span></div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=500&q=80" alt="Quantum Hardware Matrix">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Future Technologies</h3>
+                    <p>Long-term research vectors tracing next-generation non-silicon systems.</p>
+                </div>
+                <div class="card-link">Read Research <span>→</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. VISION / IMAGE BLOCK -->
+<section id="vision">
+    <div class="split-layout">
+        <div class="image-frame">
+            <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80" alt="Cybernetic Interface Framework">
+        </div>
+        <div class="manifesto-block">
+            <span class="section-tag">Corporate Mandate</span>
+            <h2 class="section-title" style="margin-bottom: 24px;">Our Vision</h2>
+            <p>
+                To design the foundational platform that multiplies human capacity. <span>We create architecture that does not replace human initiative, but scales it across deep networks.</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 5. INTELLIGENCE ECOSYSTEM -->
+<section id="ecosystem">
+    <div class="ecosystem-split-section">
+        <div class="sticky-left-panel">
+            <span class="section-tag">Ecosystem Array</span>
+            <h2 class="section-title">Connected Infrastructure</h2>
+            <p>A unified, low-latency deployment matrix built for complex multi-system telemetry arrays, system log validation, and continuous optimization pipelines.</p>
+        </div>
+        
+        <div class="ecosystem-right-list">
+            <div class="ecosystem-row-item">
+                <div class="ecosystem-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                </div>
+                <div class="ecosystem-item-text">
+                    <h3>Intelligence Platform</h3>
+                    <p>Core neural model framework optimized to execute heavy real-time data calculations without latency bottlenecks.</p>
+                </div>
+            </div>
+
+            <div class="ecosystem-row-item">
+                <div class="ecosystem-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div class="ecosystem-item-text">
+                    <h3>Enterprise Intelligence</h3>
+                    <p>Algorithmic task automation stacks engineered to coordinate fluid operational loops for large-scale operations.</p>
+                </div>
+            </div>
+
+            <div class="ecosystem-row-item">
+                <div class="ecosystem-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/></svg>
+                </div>
+                <div class="ecosystem-item-text">
+                    <h3>Education Intelligence</h3>
+                    <p>Adaptive deep-learning models engineered to align dynamically with individual human information intake properties.</p>
+                </div>
+            </div>
+
+            <div class="ecosystem-row-item">
+                <div class="ecosystem-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+                </div>
+                <div class="ecosystem-item-text">
+                    <h3>Creative Intelligence</h3>
+                    <p>Generative neural architecture built to process mathematical matrices into highly refined digital media output.</p>
+                </div>
+            </div>
+
+            <div class="ecosystem-row-item">
+                <div class="ecosystem-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <div class="ecosystem-item-text">
+                    <h3>Robotics</h3>
+                    <p>Kinematic controller synthesis loops translating cognitive intent metrics directly into spatial mechanical movement.</p>
+                </div>
+            </div>
+
+            <div class="ecosystem-row-item">
+                <div class="ecosystem-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <div class="ecosystem-item-text">
+                    <h3>Autonomous Systems</h3>
+                    <p>Real-time environment geometric mapping models deployed for decentralized automated device arrays.</p>
+                </div>
+            </div>
+
+            <div class="ecosystem-row-item">
+                <div class="ecosystem-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+                </div>
+                <div class="ecosystem-item-text">
+                    <h3>Research Lab</h3>
+                    <p>Advanced structural facilities tracking pure breakthrough science within theoretical machine processing domains.</p>
+                </div>
+            </div>
+
+            <div class="ecosystem-row-item">
+                <div class="ecosystem-icon-wrapper">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </div>
+                <div class="ecosystem-item-text">
+                    <h3>Future Technologies</h3>
+                    <p>Exploratory conceptual systems tracing structural logic alternatives outside classic silicon constraints.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. RESEARCH & LABS -->
+<section id="research">
+    <div class="section-header">
+        <span class="section-tag">Advanced Explorations</span>
+        <h2 class="section-title">Research areas</h2>
+    </div>
+    <div>
+        <div class="research-strip">Artificial General Intelligence Systems</div>
+        <div class="research-strip">Agentic Network Topologies</div>
+        <div class="research-strip">Kinematic Hardware Translation Layer</div>
+        <div class="research-strip">Human-Neural Collaboration Protocols</div>
+        <div class="research-strip">Sub-Silicon Processing Arrays</div>
+        <div class="research-strip">Autonomous Spatial Mapping Logic</div>
+    </div>
+</section>
+
+<!-- 9. MANIFESTO (UPDATED EMBEDDED LAYOUT WITH CINEMATIC BACKGROUND) -->
+<section id="manifesto">
+    <div class="manifesto-panel-v2">
+        <div class="manifesto-image-bg">
+            <img src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&w=1600&q=80" alt="Deep Data Stream Neural Network">
+        </div>
+        <div class="manifesto-content-overlay">
+            <p>
+                Humanity is entering the Intelligence Age. <span>We believe processing power should be abundant, highly accessible, and safely structured. Tools must expand scope.</span> The future is calculated.
+            </p>
+            <button class="btn btn-outline-manifesto" onclick="alert('Accessing secure data layer...')">Read Full Document</button>
+        </div>
+    </div>
+</section>
+
+<!-- 10. FINAL CALL TO ACTION -->
+<section id="contact">
+    <div class="executive-cta">
+        <div>
+            <h2>Initialize integration</h2>
+            <div class="pool-list">
+                <span>Researchers</span>
+                <span>Engineers</span>
+                <span>Designers</span>
+                <span>Investors</span>
+                <span>Partners</span>
+                <span>Builders</span>
+            </div>
+        </div>
+        <div>
+            <p style="color: var(--text-muted); max-width: 420px; margin-bottom: 32px; font-size: 15px; line-height: 1.6; font-weight: 300;">Establish communication channels with our system engineering units to project upcoming framework metrics.</p>
+            <a href="mailto:hello@futureintelligence.com" class="btn btn-solid">Connect Terminal</a>
+        </div>
+    </div>
+</section>
+
+<!-- 11. MONOLITHIC PURE-WHITE FOOTER -->
+<footer>
+    <div class="footer-main-grid">
+        <div class="footer-brand-column">
+            <div>
+                <div class="logo">future intelligence</div>
+                <p>Building the intelligence layer for humanity.</p>
+            </div>
+            
+            <div class="footer-newsletter-box">
+                <p>Subscribe to updates</p>
+                <div class="footer-input-wrapper">
+                    <input type="email" placeholder="Your email address" id="subEmail">
+                    <button onclick="alert('System Subscribed.')">→</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Products</h4>
+            <ul>
+                <li><a href="#build">Intelligence Platform</a></li>
+                <li><a href="#build">Autonomous Logic</a></li>
+                <li><a href="#build">Enterprise Suite</a></li>
+                <li><a href="#build">Creative Systems</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Research</h4>
+            <ul>
+                <li><a href="#research">Overview</a></li>
+                <li><a href="#research">AGI Systems</a></li>
+                <li><a href="#research">Kinematic Arrays</a></li>
+                <li><a href="#research">Publications</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#manifesto">Manifesto</a></li>
+                <li><a href="#roadmap">Careers</a></li>
+                <li><a href="#contact">Contact Terminal</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom-meta">
+        <p>© 2026 Future Intelligence Inc. All rights reserved.</p>
+        <div class="footer-socials">
+            <a href="#">X (Twitter)</a>
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">YouTube</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const hamburger = document.getElementById("hamburger");
+    const navDrawer = document.getElementById("navDrawer");
+
+    // Drawer Interface Operations
+    hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navDrawer.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navDrawer.classList.remove("active");
+        });
+    });
+
+    // Elegant Fluid Perspective Card Interaction
+    const cards = document.querySelectorAll('.hardware-card');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const xc = rect.width / 2;
+            const yc = rect.height / 2;
+            
+            const angleX = (yc - y) / 25;
+            const angleY = (x - xc) / 25;
+            
+            card.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg) translateY(-6px)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+    });
+</script>
+
+</body>
+</html>

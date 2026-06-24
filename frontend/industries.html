@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industries | Future Intelligence</title>
+    
+    <!-- Ultra-Premium Clean Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-pure: #000000;
+            --bg-subtle: #0a0a0a;
+            --border-primary: rgba(255, 255, 255, 0.08);
+            --border-heavy: rgba(255, 255, 255, 0.15);
+            --text-pure: #ffffff;
+            --text-high: #f5f5f7;
+            --text-muted: #86868b;
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+            --transition-crisp: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg-pure);
+            color: var(--text-pure);
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Technical Blueprint Micro-Grid Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Ambient Dynamic Light Signature */
+        .radial-spotlight {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
+            top: -400px; left: -400px;
+            z-index: -1;
+            pointer-events: none;
+            transition: transform 0.2s var(--ease-out-expo);
+        }
+
+        /* Navigation Bar Architecture */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(0, 0, 0, 0.7);
+            border-bottom: 1px solid var(--border-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+
+        .logo-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--text-pure);
+            margin-right: 8px;
+            border-radius: 50%;
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 400;
+            transition: var(--transition-crisp);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-pure); }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+        .menu-toggle span { width: 20px; height: 1px; background: #fff; transition: var(--transition-crisp); }
+
+        /* Structure Core Layouts */
+        section {
+            padding: 140px 6%;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7vw, 84px);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            color: var(--text-high);
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            color: var(--text-muted);
+            font-size: clamp(18px, 2.5vw, 24px);
+            line-height: 1.5;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+        }
+
+        /* Split Meta Label styling */
+        .split-meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+        }
+
+        /* Seamless Monolithic Industrial Matrix Grid */
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1px;
+            background: var(--border-primary);
+            border: 1px solid var(--border-primary);
+        }
+
+        .hardware-card {
+            background: var(--bg-pure);
+            padding: 44px;
+            transition: var(--transition-crisp);
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+        }
+        
+        .hardware-card:hover {
+            background: var(--bg-subtle);
+        }
+
+        .hardware-card .card-index {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            letter-spacing: 0.05em;
+        }
+
+        .hardware-card h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+            color: var(--text-high);
+        }
+
+        .hardware-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        /* Split Infrastructure Architecture Banner */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+
+        .split-content h2 {
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            color: var(--text-high);
+        }
+
+        .split-content p {
+            font-size: clamp(16px, 1.8vw, 20px);
+            line-height: 1.6;
+            color: #d4d4d8;
+            font-weight: 300;
+        }
+
+        .split-content p span {
+            color: var(--text-muted);
+        }
+
+        /* Corp Monolithic Footer */
+        footer {
+            background: var(--bg-pure);
+            padding: 120px 6% 60px 6%;
+            border-top: 1px solid var(--border-primary);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        .footer-col h2 { font-size: 15px; margin-bottom: 24px; letter-spacing: 0.1em; font-weight: 600;}
+        .footer-col p { color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+        .footer-col h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; font-size: 13px; color: var(--text-muted); }
+
+        .footer-meta {
+            border-top: 1px solid var(--border-primary);
+            padding-top: 40px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: rgba(255,255,255,0.2);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Viewport Adjustments */
+        @media(max-width: 900px) {
+            nav { padding: 18px 6%; }
+            section { padding: 100px 6%; }
+            .split-layout { grid-template-columns: 1fr; gap: 16px; }
+            .menu-toggle { display: flex; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--bg-pure); flex-direction: column; justify-content: center;
+                align-items: center; gap: 40px; transition: var(--transition-crisp); z-index: 999;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 18px; }
+            .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Dynamic Laser Tracker Background element -->
+<div class="radial-spotlight" id="laserTracker"></div>
+
+<!-- Minimalist Bar Navigation Header -->
+<nav>
+    <div class="logo"><span class="logo-dot"></span>Future Intelligence</div>
+    <div class="nav-links" id="navDrawer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="platform.html">Platform</a>
+        <a href="technologies.html">Technologies</a>
+        <a href="industries.html" class="active">Industries</a>
+        <a href="research.html">Research</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="menu-toggle" id="hamburger">
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <h1>Industries</h1>
+    <p>Intelligence will transform every industry. We are building AI platforms, autonomous systems, and future technologies designed to empower organizations across the global economy.</p>
+</section>
+
+<!-- INDUSTRIES MATRIX GRID -->
+<section>
+    <div style="margin-bottom: 56px;">
+        <span class="split-meta" style="margin-bottom: 16px; display: block;">// System Sectors</span>
+        <h2 style="font-size: 28px; font-weight: 500; letter-spacing: -0.02em;">Industries We Serve</h2>
+    </div>
+    
+    <div class="hardware-grid">
+        <!-- 01 Enterprise -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_01 // ENT</div>
+            <h3>Enterprise</h3>
+            <p>AI-powered business operations, automation, decision intelligence, knowledge systems, and productivity enhancement.</p>
+        </div>
+        
+        <!-- 02 Education -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_02 // EDU</div>
+            <h3>Education</h3>
+            <p>Personalized learning, AI tutors, adaptive education systems, and intelligent learning infrastructure.</p>
+        </div>
+        
+        <!-- 03 Healthcare -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_03 // MED</div>
+            <h3>Healthcare</h3>
+            <p>Intelligent healthcare solutions, predictive analytics, research acceleration, and clinical decision support.</p>
+        </div>
+        
+        <!-- 04 Manufacturing -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_04 // MFG</div>
+            <h3>Manufacturing</h3>
+            <p>Smart factories, industrial automation, robotics integration, and autonomous production.</p>
+        </div>
+        
+        <!-- 05 Finance -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_05 // FIN</div>
+            <h3>Finance</h3>
+            <p>AI-driven risk analysis, fraud detection, financial intelligence, and operational automation.</p>
+        </div>
+        
+        <!-- 06 Retail & Commerce -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_06 // COM</div>
+            <h3>Retail & Commerce</h3>
+            <p>Intelligent customer experiences, personalization, forecasting, and supply chain optimization.</p>
+        </div>
+        
+        <!-- 07 Government -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_07 // GOV</div>
+            <h3>Government</h3>
+            <p>Digital transformation, public service intelligence, policy insights, and operational efficiency.</p>
+        </div>
+        
+        <!-- 08 Logistics -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_08 // LOG</div>
+            <h3>Logistics</h3>
+            <p>Autonomous supply chains, route optimization, warehouse intelligence, and predictive planning.</p>
+        </div>
+        
+        <!-- 09 Energy -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_09 // NRG</div>
+            <h3>Energy</h3>
+            <p>Intelligent energy management, smart infrastructure, sustainability analytics, and optimization systems.</p>
+        </div>
+        
+        <!-- 10 Creative Industries -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_10 // CRT</div>
+            <h3>Creative Industries</h3>
+            <p>AI-powered content creation, design systems, media intelligence, and creative collaboration tools.</p>
+        </div>
+        
+        <!-- 11 Robotics -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_11 // ROB</div>
+            <h3>Robotics</h3>
+            <p>Advanced robotics solutions, autonomous machines, intelligent control systems, and human-robot collaboration.</p>
+        </div>
+        
+        <!-- 12 Future Industries -->
+        <div class="hardware-card">
+            <div class="card-index">SYS_12 // NXT</div>
+            <h3>Future Industries</h3>
+            <p>Building intelligence platforms for industries that do not yet exist, preparing for the next technological era.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SPLIT LAYOUT INFRASTRUCTURE BANNER -->
+<section>
+    <div class="split-layout">
+        <div class="split-meta">// Macro Structural Blueprint</div>
+        <div class="split-content">
+            <h2>Intelligence For Every Industry</h2>
+            <p>
+                We believe intelligence will become the foundational infrastructure layer of every organization, institution, factory, city, and industry. <br><br>
+                <span>Our mission is to create technologies that help humanity operate smarter, innovate faster, and build a better future. The transition from manual process structures to sovereign analytical architectures is inevitable.</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- CLEAN CORP MONOLITHIC FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col" style="flex: 2;">
+            <h2>FUTURE INTELLIGENCE</h2>
+            <p style="max-width: 260px; margin-top: 10px;">Building The Intelligence Layer For Humanity</p>
+        </div>
+        <div class="footer-col">
+            <h4>Directives</h4>
+            <ul>
+                <li>AI & Autonomy</li>
+                <li>Robotics Architecture</li>
+                <li>Infrastructure</li>
+                <li>Quantum Systems</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Inquiries</h4>
+            <span style="font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);">hello@futureintelligence.com</span>
+        </div>
+    </div>
+    <div class="footer-meta">
+        <p>© 2026 Future Intelligence. All Rights Reserved.</p>
+        <p>NODE // PROD_INDUSTRIES_05</p>
+    </div>
+</footer>
+
+<script>
+    const hamburger = document.getElementById("hamburger");
+    const navDrawer = document.getElementById("navDrawer");
+    const laserTracker = document.getElementById("laserTracker");
+
+    // Drawer System Action Rules
+    hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navDrawer.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navDrawer.classList.remove("active");
+        });
+    });
+
+    // Real-Time Hardware Optics Mouse Alignment Tracking 
+    window.addEventListener("mousemove", (e) => {
+        const x = e.clientX - 400;
+        const y = e.clientY - 400;
+        laserTracker.style.transform = `translate(${x}px, ${y}px)`;
+    });
+</script>
+
+</body>
+</html>

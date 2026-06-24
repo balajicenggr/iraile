@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Future Intelligence</title>
+    
+    <!-- Premium, Clean Typography (Sans & Mono) synced with Index -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Geist:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-pure: #000000;
+            --bg-card: #0b0b0c;
+            --bg-card-hover: #121215;
+            --text-pure: #ffffff;
+            --text-high: #f4f4f5;
+            --text-muted: #82828c;
+            --text-dark: #42424a;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+            --border-accent: rgba(255, 255, 255, 0.15);
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg-pure);
+            color: var(--text-pure);
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Minimal Fixed Header Navigation synced with Index */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 6%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            text-transform: lowercase;
+            cursor: pointer;
+        }
+
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-pure); }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; }
+        .menu-toggle span { width: 20px; height: 1.5px; background: #fff; transition: var(--transition-smooth); }
+
+        /* Layout Framework Section Architecture */
+        section {
+            padding: 120px 6%;
+            max-width: 100%;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: var(--text-high);
+        }
+
+        /* Hero Layout Architecture */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 140px;
+            background: radial-gradient(circle at 75% 40%, rgba(255,255,255,0.025) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7.5vw, 92px);
+            font-weight: 400;
+            line-height: 1.0;
+            letter-spacing: -0.04em;
+            max-width: 1200px;
+            color: var(--text-high);
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin-top: 32px;
+            color: var(--text-muted);
+            font-size: clamp(18px, 2vw, 22px);
+            line-height: 1.5;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+        }
+
+        /* Split Structural Section Elements */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .manifesto-block p {
+            font-size: clamp(22px, 2.5vw, 32px);
+            line-height: 1.4;
+            color: var(--text-high);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+        .manifesto-block p span { color: var(--text-muted); }
+
+        .image-frame {
+            width: 100%;
+            height: 500px;
+            background: #050505;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+        }
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) brightness(0.8);
+            transition: var(--transition-smooth);
+        }
+        .image-frame:hover img {
+            filter: grayscale(0.2) brightness(0.85);
+            transform: scale(1.02);
+        }
+
+        /* Premium Engineered Interface Grid System */
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .hardware-card {
+            background: linear-gradient(180deg, #0e0e11 0%, var(--bg-card) 100%);
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 340px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hardware-card-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.1);
+            opacity: 0.3;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition-smooth);
+        }
+
+        .hardware-card-body {
+            padding: 36px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hardware-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+        }
+
+        .hardware-card:hover .hardware-card-img {
+            filter: grayscale(0.3) contrast(1);
+            opacity: 0.6;
+        }
+
+        .hardware-card h3 {
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text-pure);
+            margin-bottom: 12px;
+        }
+
+        .hardware-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .card-link {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-dark);
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+        .hardware-card:hover .card-link {
+            color: var(--text-muted);
+        }
+
+        /* Monolithic Pure White Premium Footer Architecture */
+        footer {
+            background: #ffffff;
+            color: #000000;
+            padding: 120px 6% 60px 6%;
+            border-top: 1px solid #e4e4e7;
+        }
+        
+        .footer-main-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(3, 1fr);
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+        
+        .footer-brand-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-width: 320px;
+        }
+        
+        .footer-brand-column .logo {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #000000;
+        }
+        
+        .footer-brand-column p {
+            color: #71717a;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .footer-newsletter-box {
+            margin-top: 40px;
+        }
+
+        .footer-newsletter-box p {
+            font-size: 11px; 
+            color: #27272a; 
+            text-transform: uppercase; 
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .footer-input-wrapper {
+            display: flex;
+            border-bottom: 1px solid #d4d4d8;
+            padding-bottom: 8px;
+            margin-top: 12px;
+        }
+
+        .footer-input-wrapper input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #000000;
+            font-size: 14px;
+            width: 100%;
+        }
+        .footer-input-wrapper input::placeholder { color: #a1a1aa; }
+        
+        .footer-input-wrapper button {
+            background: transparent;
+            border: none;
+            color: #71717a;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition-smooth);
+        }
+        .footer-input-wrapper button:hover { color: #000000; }
+
+        .footer-nav-column h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #000000;
+            margin-bottom: 24px;
+        }
+
+        .footer-nav-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .footer-nav-column ul li a {
+            color: #52525b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: var(--transition-smooth);
+        }
+        .footer-nav-column ul li a:hover { color: #000000; }
+
+        .footer-bottom-meta {
+            border-top: 1px solid #e4e4e7;
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #71717a;
+            font-weight: 400;
+        }
+
+        .footer-socials { display: flex; gap: 24px; }
+        .footer-socials a { color: #52525b; text-decoration: none; transition: var(--transition-smooth); }
+        .footer-socials a:hover { color: #000000; }
+
+        /* Media Adaptation Metrics */
+        @media(max-width: 1150px) {
+            .footer-main-grid { grid-template-columns: 1fr repeat(3, 1fr); gap: 40px; }
+        }
+
+        @media(max-width: 1024px) {
+            .split-layout { grid-template-columns: 1fr; gap: 40px; }
+            .image-frame { height: 380px; }
+            .footer-main-grid { grid-template-columns: repeat(2, 1fr); gap: 48px; }
+        }
+
+        @media(max-width: 900px) {
+            section { padding: 80px 6%; }
+            .menu-toggle { display: flex; z-index: 1001; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+                background: var(--bg-pure); flex-direction: column; justify-content: center;
+                align-items: center; gap: 36px; transition: var(--transition-smooth); z-index: 1000;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 18px; }
+            .menu-toggle.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+        }
+
+        @media(max-width: 550px) {
+            .footer-main-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom-meta { flex-direction: column; gap: 20px; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Global Navigation Header Layer -->
+<nav>
+    <div class="logo">future intelligence</div>
+    <div class="nav-links" id="navDrawer">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="index.html#build">Intelligence</a>
+        <a href="index.html#ecosystem">Ecosystem</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="menu-toggle" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- HERO CONTEXT -->
+<section class="hero">
+    <span class="section-tag">Corporate Core</span>
+    <h1>About Us</h1>
+    <p>We are building the next generation of intelligent technologies designed to transform industries, optimization layers, education execution paradigms, and society globally.</p>
+</section>
+
+<!-- WHO WE ARE SECTION -->
+<section id="overview">
+    <div class="split-layout">
+        <div class="manifesto-block">
+            <p>
+                Future Intelligence is an advanced technology developer. <span>We focus on artificial intelligence, robotics processing loops, decentralized autonomous layers, and alternative core compute architectures.</span>
+                <br><br>
+                The world is entering the Intelligence Age. <span>We operate under the core assumption that complex machine processing structures will form the primary utility engine for next-generation civilization elements.</span>
+            </p>
+        </div>
+        <div class="image-frame">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Core Compute Node Matrix Framework Architecture">
+        </div>
+    </div>
+</section>
+
+<!-- PARADIGM & MANDATE SPLIT SECTION -->
+<section id="paradigm">
+    <div class="split-layout">
+        <div class="image-frame">
+            <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80" alt="Cybernetic Interface Framework Grid">
+        </div>
+        <div class="manifesto-block">
+            <span class="section-tag">Operational Philosophy</span>
+            <h2 class="section-title" style="margin-bottom: 24px;">Vision & Mandate</h2>
+            <p>
+                To assemble foundational structures that accelerate human operational reach. <span>We develop responsible, modular, and infinitely scalable networks engineered specifically to deliver reliable, long-term civilizational evolution mechanics.</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCT MATRIX INTERACTIVE GRID -->
+<section id="matrix">
+    <div class="section-header">
+        <span class="section-tag">Development Frameworks</span>
+        <h2 class="section-title">What We Are Building</h2>
+    </div>
+    <div class="hardware-grid">
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80" alt="Enterprise Data Streams">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Enterprise Intelligence</h3>
+                    <p>Deep algorithmic orchestration systems engineered to automate processing workloads at organizational scale.</p>
+                </div>
+                <div class="card-link">Core Stacks</div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80" alt="Adaptive Data Logic">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Education Intelligence</h3>
+                    <p>Highly integrated neural models calculated to match individual cognitive intake velocity thresholds seamlessly.</p>
+                </div>
+                <div class="card-link">Core Stacks</div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1547891654-e66ed7edd96c?auto=format&fit=crop&w=500&q=80" alt="Generative Synthesis Matrix">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Creative Intelligence</h3>
+                    <p>Mathematical matrix calculation toolsets developed for advanced digital media production and aesthetic generation.</p>
+                </div>
+                <div class="card-link">Core Stacks</div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=500&q=80" alt="Kinematic Machine System Architecture">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Robotics & Automation</h3>
+                    <p>Kinematic vector controller pipelines designed for physical automation devices and decentralized robotic node arrays.</p>
+                </div>
+                <div class="card-link">Core Stacks</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CORPORATE CORE PRINCIPLES GRID -->
+<section id="principles">
+    <div class="section-header">
+        <span class="section-tag">Value Vector Anchors</span>
+        <h2 class="section-title">Our Operational Principles</h2>
+    </div>
+    <div class="hardware-grid">
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=500&q=80" alt="Innovation Logic">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Continuous Innovation</h3>
+                    <p>We reject traditional standard development constraints to solve fundamental systemic compute limits.</p>
+                </div>
+                <div class="card-link">Anchor 01</div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&w=500&q=80" alt="Neural Matrix Density">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Sovereign Intelligence</h3>
+                    <p>We believe data logic calculations must be absolute, accessible, safe, and highly structured.</p>
+                </div>
+                <div class="card-link">Anchor 02</div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=500&q=80" alt="Security Layer Controls">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Systemic Responsibility</h3>
+                    <p>Engineering built around complete verification loops, secure encryption channels, and design transparency.</p>
+                </div>
+                <div class="card-link">Anchor 03</div>
+            </div>
+        </div>
+        <div class="hardware-card">
+            <img class="hardware-card-img" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80" alt="Generational Infrastructure Vectors">
+            <div class="hardware-card-body">
+                <div>
+                    <h3>Generational Scope</h3>
+                    <p>We maintain focus strictly on technologies intended to deliver structural value decades down the line.</p>
+                </div>
+                <div class="card-link">Anchor 04</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXECUTIVE STATEMENT -->
+<section id="statement">
+    <div class="split-layout">
+        <div class="manifesto-block">
+            <span class="section-tag">Executive Communication Layer</span>
+            <p style="margin-top: 16px;">
+                The future is calculated. <span>We find ourselves positioned at the initialization phase of a complete tectonic shift in global mechanics. Our objective goes far beyond basic asset design; we intend to secure the processing foundation for everything that follows. This is step zero.</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- MONOLITHIC PURE-WHITE DUAL COLOR SYSTEM FOOTER -->
+<footer>
+    <div class="footer-main-grid">
+        <div class="footer-brand-column">
+            <div>
+                <div class="logo">future intelligence</div>
+                <p>Building the intelligence layer for humanity.</p>
+            </div>
+            
+            <div class="footer-newsletter-box">
+                <p>Subscribe to updates</p>
+                <div class="footer-input-wrapper">
+                    <input type="email" placeholder="Your email address" id="subEmail">
+                    <button onclick="alert('System Subscribed.')">→</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Products</h4>
+            <ul>
+                <li><a href="index.html#build">Intelligence Platform</a></li>
+                <li><a href="index.html#build">Autonomous Logic</a></li>
+                <li><a href="index.html#build">Enterprise Suite</a></li>
+                <li><a href="index.html#build">Creative Systems</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Research</h4>
+            <ul>
+                <li><a href="index.html#research">Overview</a></li>
+                <li><a href="index.html#research">AGI Systems</a></li>
+                <li><a href="index.html#research">Kinematic Arrays</a></li>
+                <li><a href="index.html#research">Publications</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-nav-column">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#overview">About Us</a></li>
+                <li><a href="index.html#manifesto">Manifesto</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="index.html#contact">Contact Terminal</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom-meta">
+        <p>© 2026 Future Intelligence Inc. All rights reserved.</p>
+        <div class="footer-socials">
+            <a href="#">X (Twitter)</a>
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">YouTube</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const hamburger = document.getElementById("hamburger");
+    const navDrawer = document.getElementById("navDrawer");
+
+    // Drawer Interface Control Operations
+    hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navDrawer.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navDrawer.classList.remove("active");
+        });
+    });
+
+    // Elegant Fluid Perspective Card Mouse Interaction Array
+    const cards = document.querySelectorAll('.hardware-card');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const xc = rect.width / 2;
+            const yc = rect.height / 2;
+            
+            const angleX = (yc - y) / 20;
+            const angleY = (x - xc) / 20;
+            
+            card.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg) translateY(-6px)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+    });
+</script>
+
+</body>
+</html>
